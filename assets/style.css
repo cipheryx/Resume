@@ -838,6 +838,23 @@ a.cred-thumb--text {
   font-size: var(--t-xs);
   color: var(--muted);
 }
+.cred-verify {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  color: var(--signal);
+  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in oklab, var(--signal) 40%, transparent);
+  width: fit-content;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.cred-verify:hover {
+  color: var(--paper);
+  border-color: var(--paper);
+}
 
 .lab-link {
   background: none;
