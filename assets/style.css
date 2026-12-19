@@ -705,8 +705,17 @@ code { font-family: var(--f-mono); font-size: 0.9em; color: var(--mark-fg); back
 /* ── Credentials ───────────────────────────── */
 .cred-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+@media (max-width: 1080px) {
+  .cred-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .cred-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .cred-list { grid-template-columns: 1fr; }
 }
 .cred {
   display: flex;
