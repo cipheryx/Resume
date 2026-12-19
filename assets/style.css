@@ -680,6 +680,29 @@ code { font-family: var(--f-mono); font-size: 0.9em; color: var(--mark-fg); back
   font-size: var(--t-xs);
   color: var(--muted);
 }
+.cred-link {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 14px;
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  color: var(--paper);
+  border-bottom: 1px solid var(--hairline-strong);
+  padding-bottom: 1px;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.cred-link:hover { color: var(--signal); border-color: var(--signal); }
+.lab-link {
+  margin-top: auto;
+  padding-top: 18px;
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  color: var(--paper);
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition: color 0.2s var(--ease);
+}
+.lab-link:hover { color: var(--signal); }
 
 /* ── Contact ───────────────────────────────── */
 .sec--contact {
