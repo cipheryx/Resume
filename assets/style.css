@@ -769,7 +769,7 @@ code { font-family: var(--f-mono); font-size: 0.9em; color: var(--mark-fg); back
   background: radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--signal) 10%, var(--surface-2)), var(--ink) 80%);
 }
 .cred-thumb--text::after { display: none; }
-.cred-thumb--text span {
+.cred-thumb--text span:not(.verify-badge) {
   font-family: var(--f-display);
   font-weight: 300;
   font-style: italic;
@@ -778,6 +778,36 @@ code { font-family: var(--f-mono); font-size: 0.9em; color: var(--mark-fg); back
   letter-spacing: -0.01em;
   font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 72;
   opacity: 0.8;
+}
+a.cred-thumb--text {
+  text-decoration: none;
+  cursor: pointer;
+}
+.verify-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  color: var(--signal);
+  border: 1px solid var(--signal);
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--ink) 80%, transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+.cred--verify .cred-thumb--text { position: relative; }
+.cred:hover .verify-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cred--verify .cred-thumb--text:hover .verify-badge,
+.cred--verify .cred-thumb--text:focus-visible .verify-badge {
+  background: var(--signal);
+  color: var(--signal-ink);
 }
 .cred-info {
   display: flex;
