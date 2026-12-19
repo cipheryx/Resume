@@ -1,381 +1,496 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Eldor Nabijonov — Penetration Tester</title>
-<meta name="description" content="Eldor Nabijonov — Penetration Tester & Vulnerability Researcher. Published CVEs, CRTA & WEB-RTA certified." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%9B%A1%EF%B8%8F</text></svg>" />
+<title>Eldor Nabijonov — Offensive security researcher</title>
+<meta name="description" content="Eleven published CVEs across production software — MFA bypass, command injection, path traversal, broken access control. Offensive security researcher based in Tashkent." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230C0D10%22/><text y=%22.9em%22 font-size=%2290%22 fill=%22%23D8362A%22 font-family=%22monospace%22>e</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
-
-<div class="scan-line"></div>
-
-<nav id="navbar">
-  <a href="#hero" class="nav-brand">EN<span class="cursor-blink">_</span></a>
-  <button id="nav-toggle" aria-label="Toggle navigation">
-    <span></span><span></span><span></span>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Home">
+    <span class="brand-mark">e</span>
+    <span class="brand-text">nabijonov</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#research">Research</a>
+    <a href="#engagements">Engagements</a>
+    <a href="#lab">Lab</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Toggle colour theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="2.8" x2="12" y2="5.5"/><line x1="12" y1="18.5" x2="12" y2="21.2"/><line x1="2.8" y1="12" x2="5.5" y2="12"/><line x1="18.5" y1="12" x2="21.2" y2="12"/><line x1="5.4" y1="5.4" x2="7.3" y2="7.3"/><line x1="16.7" y1="16.7" x2="18.6" y2="18.6"/><line x1="5.4" y1="18.6" x2="7.3" y2="16.7"/><line x1="16.7" y1="7.3" x2="18.6" y2="5.4"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 14.8a8.2 8.2 0 0 1-11.1-11.1 8.2 8.2 0 1 0 11.1 11.1z"/></svg>
   </button>
-  <ul id="nav-links">
-    <li><a href="#about" class="nav-link">about</a></li>
-    <li><a href="#certs" class="nav-link">certs</a></li>
-    <li><a href="#research" class="nav-link">research</a></li>
-    <li><a href="#experience" class="nav-link">experience</a></li>
-    <li><a href="#skills" class="nav-link">skills</a></li>
-    <li><a href="#contact" class="nav-link cta">contact</a></li>
-  </ul>
-</nav>
-
-<header id="hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow reveal"><span class="prompt">$</span> whoami</p>
-    <h1 class="hero-name reveal">Eldor Nabijonov</h1>
-    <h2 class="hero-role"><span id="typed-role"></span><span class="type-cursor">|</span></h2>
-    <p class="hero-loc reveal">📍 Tashkent, Uzbekistan</p>
-    <p class="hero-summary reveal">
-      Cybersecurity student specializing in offensive security and vulnerability research —
-      <strong>Published CVEs</strong> and active coordinated disclosures.
-      CRTA &amp; WEB-RTA certified, hands-on in web application testing, network penetration testing, and OSINT.
-    </p>
-    <div class="hero-actions reveal">
-      <a href="#research" class="btn btn-primary">View Research</a>
-      <a href="https://github.com/Nel-droid/Resume#readme" target="_blank" rel="noopener" class="btn btn-ghost">Read Full Résumé</a>
-    </div>
-    <div class="hero-socials reveal">
-      <a href="https://www.linkedin.com/in/eldor-nabijonov-6714852b7/" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      </a>
-      <a href="https://github.com/Nel-droid" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.6.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.68.42.36.78 1.08.78 2.18 0 1.57-.01 2.84-.01 3.23 0 .32.21.68.8.56A10.53 10.53 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-      </a>
-      <a href="https://t.me/ne_th_y_ch" target="_blank" rel="noopener" aria-label="Telegram">
-        <svg viewBox="0 0 24 24"><path d="M22 3.5 2.6 11.2c-1.3.5-1.3 1.2-.2 1.6l4.9 1.5 1.9 5.9c.2.7.4.9.9.9.5 0 .7-.2 1-.5l2.4-2.3 5 3.6c.9.5 1.6.3 1.8-.8l3.3-15.6c.4-1.4-.5-2-1.6-1.5zM8.9 14.2l9.2-8c.4-.3.8-.2.5.2l-7.9 8.5-.3 3.2-1.5-3.9z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/ne_th_y_ch" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .25 2.4.42.6.24 1 .53 1.5.98.45.45.75.9.98 1.5.17.4.36 1.2.42 2.4.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 2-.42 2.4a4 4 0 0 1-.98 1.5c-.45.45-.9.75-1.5.98-.4.17-1.2.36-2.4.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.25-2.4-.42a4 4 0 0 1-1.5-.98 4 4 0 0 1-.98-1.5c-.17-.4-.36-1.2-.42-2.4C2.21 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-2 .42-2.4.24-.6.53-1 .98-1.5.45-.45.9-.75 1.5-.98.4-.17 1.2-.36 2.4-.42C8.4 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-.97.04-1.5.2-1.85.34-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.35-.3.88-.34 1.85C3.08 8.44 3.06 8.8 3.06 12s0 3.52.07 4.76c.04.97.2 1.5.34 1.85.18.47.4.8.75 1.15.35.35.68.57 1.15.75.35.14.88.3 1.85.34C7.5 21.94 7.85 21.94 12 21.94s3.52 0 4.76-.07c.97-.04 1.5-.2 1.85-.34.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.35.3-.88.34-1.85.07-1.24.07-1.6.07-4.76s0-3.52-.07-4.76c-.04-.97-.2-1.5-.34-1.85-.18-.47-.4-.8-.75-1.15a3.1 3.1 0 0 0-1.15-.75c-.35-.14-.88-.3-1.85-.34C15.52 4.06 15.15 4 12 4zm0 4.4a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8zm0 1.8a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2zm6.9-2a1.26 1.26 0 1 1-2.52 0 1.26 1.26 0 0 1 2.52 0z"/></svg>
-      </a>
-      <a href="mailto:eldornabijonov.2005@gmail.com" aria-label="Email">
-        <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5 7.8 6.2L19.8 6H4.2zM20 8.1l-7.4 5.9a1 1 0 0 1-1.2 0L4 8.1V18h16V8.1z"/></svg>
-      </a>
-    </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
+<main id="top">
 
-  <section id="about" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">01.</span> About</h2>
-    <p class="about-text">
-      I build web applications — <a href="https://cdi-practice.uz" target="_blank" rel="noopener">cdi-practice.uz</a> is mine, front to back — and I break other people's for a living.
-      Published security researcher: I hunt vulnerabilities in self-hosted platforms, chain what I find into working exploits,
-      and hand vendors the fix before I hand anyone the story. Pursuing a B.S. in Computer Science at Webster University Tashkent,
-      entering Junior year Fall 2026.
-    </p>
+  <!-- ─────── HERO ─────── -->
+  <section class="hero">
+    <div class="hero-main">
+      <p class="hero-eyebrow">Offensive security · Vulnerability research</p>
+      <h1 class="hero-thesis">
+        Eldor<br/><em>Nabijonov</em>
+      </h1>
+      <p class="hero-lede">
+        Eleven published CVEs across production software — <mark>MFA bypass</mark>, <mark>command injection</mark>, <mark>path traversal</mark>, <mark>broken access control</mark>. I find the bugs, write the PoC, disclose responsibly.
+      </p>
+      <div class="hero-actions">
+        <a href="#research" class="btn btn-primary">Read the record <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/Nel-droid" target="_blank" rel="noopener" class="btn btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="hero-aside">
+      <dl class="hero-stats">
+        <div class="stat stat--large">
+          <dt>Published CVEs</dt>
+          <dd><span class="stat-num">11</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Critical</dt>
+          <dd><span class="sev-dot sev-dot--critical"></span>1</dd>
+        </div>
+        <div class="stat">
+          <dt>High</dt>
+          <dd><span class="sev-dot sev-dot--high"></span>3</dd>
+        </div>
+        <div class="stat">
+          <dt>Medium</dt>
+          <dd><span class="sev-dot sev-dot--med"></span>7</dd>
+        </div>
+        <div class="stat">
+          <dt>Hack The Box</dt>
+          <dd>Master · <a href="https://app.hackthebox.com/users/E1dorb3k" target="_blank" rel="noopener">E1dorb3k ↗</a></dd>
+        </div>
+        <div class="stat">
+          <dt>Based in</dt>
+          <dd>Tashkent · UTC+5</dd>
+        </div>
+      </dl>
+    </aside>
   </section>
 
-  <section id="certs" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">02.</span> Certifications</h2>
-    <p class="scroll-hint">← scroll · hover a card →</p>
-    <div class="stack reveal">
-      <div class="stack-card cert-card">
-        <div class="cert-badge">CRTA</div>
-        <h3>Certified Red Team Analyst</h3>
-        <p>Cyberwarfare Labs</p>
+  <!-- ─────── RESEARCH ─────── -->
+  <section id="research" class="sec sec--records">
+    <header class="sec-head">
+      <p class="sec-eyebrow">Research · 11 records</p>
+      <h2 class="sec-title">Published vulnerabilities</h2>
+      <p class="sec-lede">Coordinated disclosure through <strong>VulnCheck</strong> (primary) and <strong>Turan Security</strong>. Each record links to the official advisory or a public write-up.</p>
+    </header>
+
+    <ol class="cve-list" role="list">
+
+      <li class="cve cve--critical">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-105835</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Oct 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-307</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Planka</em> MFA brute-force</h3>
+          <p class="cve-desc">The TOTP verification endpoint lacked rate limiting. An attacker holding a user's password could brute-force the 6-digit code within the 10-minute pending token window and bypass MFA entirely.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-105835" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">9.1</span>
+          <span class="score-label">Critical</span>
+        </div>
+      </li>
+
+      <li class="cve cve--high">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-71206</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Aug 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-613</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Shiori</em> Stale JWT privilege</h3>
+          <p class="cve-desc">The session check verified JWT signature only and never re-fetched account state. Deleted or demoted users kept full access for up to 30 days via persistent "remember me" tokens.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</p>
+          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71206-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">8.3</span>
+          <span class="score-label">High</span>
+        </div>
+      </li>
+
+      <li class="cve cve--high">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-106056</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Oct 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-78</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Rundeck</em> OS command injection</h3>
+          <p class="cve-desc"><code>CLIUtils.quoteWindowsCMDArg()</code> failed to sanitize free-text job options on Windows nodes, allowing <code>cmd.exe</code> metacharacter injection with the node executor's credentials.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-106056" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">7.7</span>
+          <span class="score-label">High</span>
+        </div>
+      </li>
+
+      <li class="cve cve--high">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-105834</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Oct 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-22</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Rundeck</em> Path traversal</h3>
+          <p class="cve-desc">Project configure users could pass an attacker-controlled path to <code>resources.source.N.config.file</code> and read arbitrary server files, exposing database passwords and LDAP credentials.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-105834" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">7.1</span>
+          <span class="score-label">High</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-73529</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Aug 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-307</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Plainpad</em> Login brute-force</h3>
+          <p class="cve-desc">Missing rate limiting on <code>POST /v1/sessions</code> allowed unbounded login attempts against any account. Dead code in <code>AppHttpKernel.php</code> wasn't instantiated under the Laravel 11+ bootstrapper.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-73529" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">6.9</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-72585</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Aug 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-284</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Grafana</em> Authorization bypass</h3>
+          <p class="cve-desc">Incomplete fix for CVE-2026-21724. Editor role could delete protected contact points without the required <code>alert.notifications.receivers.protected:write</code> permission, silencing critical alert notifications.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N</p>
+          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-72585-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">6.5</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-71205</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Aug 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-307</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">changedetection.io</em> Login throttling absent</h3>
+          <p class="cve-desc">The <code>/login</code> endpoint had no per-IP or per-session throttling, failed-attempt counter, or lockout when verifying passwords against the PBKDF2-HMAC-SHA256 hash.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L</p>
+          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71205-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">6.5</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-71204</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Aug 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-284</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">changedetection.io</em> API auth silently disabled</h3>
+          <p class="cve-desc">The <code>/settings</code> save handler blind-merged <code>form.data['application']</code> via <code>.update()</code>. An omitted checkbox silently unset the API key enforcement flag entirely.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</p>
+          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71204-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">6.2</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-73525</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Dec 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-1236</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Hi.Events</em> Formula injection</h3>
+          <p class="cve-desc">Unauthenticated attackers could inject spreadsheet formulas via organizer-facing fields. When staff later opened the CSV export, the formulas executed with their privileges (&lt; 1.11.1-beta).</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-73525" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">6.1</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-71203</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Aug 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-306</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">changedetection.io</em> Unauthenticated schema disclosure</h3>
+          <p class="cve-desc">The <code>/api/v1/full-spec</code> endpoint was missing the <code>@auth.check</code> token header decorator, exposing the full OpenAPI schema to any visitor even with access control enabled.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71203-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">5.3</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-73528</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Dec 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-862</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">BookLore</em> Missing authorization</h3>
+          <p class="cve-desc">Six <code>bookId</code>-keyed endpoints omit the <code>@CheckBookAccess</code> annotation. Any authenticated user could read books that had never been shared with them (≤ 2.4.0).</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-73528" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">4.3</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+    </ol>
+
+    <p class="sec-footer">Full record: <a href="https://www.cve.org/CVERecord/SearchResults?query=Eldor+Nabijonov" target="_blank" rel="noopener">cve.org search ↗</a></p>
+  </section>
+
+  <!-- ─────── ENGAGEMENTS ─────── -->
+  <section id="engagements" class="sec sec--engagements">
+    <header class="sec-head">
+      <p class="sec-eyebrow">Engagements · 3 reports</p>
+      <h2 class="sec-title">Authorized assessments</h2>
+      <p class="sec-lede">Independent black-box engagements against real production systems in Uzbekistan. Reports delivered with CVSS 3.1 scoring, CWE/OWASP mapping, attack-chain analysis, and prioritized remediation. Headlines only — reports stay confidential.</p>
+    </header>
+
+    <ol class="eng-list" role="list">
+      <li class="eng">
+        <p class="eng-date">Nov 2026 · 2 days · black-box</p>
+        <h3 class="eng-title"><em>Private healthcare platform</em></h3>
+        <p class="eng-count">5 findings</p>
+        <p class="eng-headline"><strong>Static API bearer token hardcoded in publicly served JavaScript</strong> — any visitor gained authenticated read access to the CMS content layer. Also: employee metadata leak in public API, missing HTTP security headers, verbose errors enabling method enumeration, permissive CORS preflight.</p>
+      </li>
+      <li class="eng">
+        <p class="eng-date">Sep 2026 · external</p>
+        <h3 class="eng-title"><em>Civic government platform, Uzbekistan</em></h3>
+        <p class="eng-count">16 findings</p>
+        <p class="eng-headline"><strong>Unauthenticated database-write endpoint → stored XSS</strong>, full back-end source-code disclosure, wildcard CORS on the API, and unauthenticated access to uploaded files and app configuration. Delivered with attack-chain analysis and prioritized remediation.</p>
+      </li>
+      <li class="eng">
+        <p class="eng-date">Sep 2026 · external</p>
+        <h3 class="eng-title"><em>Private university application server</em></h3>
+        <p class="eng-count">Multiple findings</p>
+        <p class="eng-headline"><strong>End-of-life Apache/OpenSSL stack</strong>, Cross-Site Tracing via an enabled <code>TRACE</code> method, and deprecated TLS 1.0/1.1. Delivered with CWE/OWASP mapping and a prioritized remediation plan.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ─────── LAB ─────── -->
+  <section id="lab" class="sec sec--lab">
+    <header class="sec-head">
+      <p class="sec-eyebrow">Lab</p>
+      <h2 class="sec-title">Hack The Box</h2>
+      <p class="sec-lede">Handle <a href="https://app.hackthebox.com/users/E1dorb3k" target="_blank" rel="noopener"><code>E1dorb3k</code></a> · <strong>Master</strong> rank.</p>
+    </header>
+    <div class="lab-grid">
+      <div class="lab-col">
+        <p class="lab-label">Pro Labs</p>
+        <ul class="lab-list">
+          <li>Puppet</li>
+          <li>Mythical</li>
+        </ul>
       </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">WEB-RTA</div>
-        <h3>Certified Web Red Team Analyst</h3>
-        <p>Cyberwarfare Labs</p>
+      <div class="lab-col">
+        <p class="lab-label">Fortresses · 5 completed</p>
+        <ul class="lab-list">
+          <li>Jet</li>
+          <li>Akerva</li>
+          <li>AWS</li>
+          <li>Faraday</li>
+          <li>Context</li>
+        </ul>
       </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">RED-0</div>
-        <h3>Fundamentals of Penetration Testing</h3>
-        <p>Haad Security Training Center · Mar 2026</p>
-      </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">RED-1</div>
-        <h3>Penetration Testing Course · HPTC</h3>
-        <p>Haad Security Training Center</p>
-      </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">C3SA</div>
-        <h3>Certified Cyber Security Analyst</h3>
-        <p>Cyberwarfare Labs · Nov 2026</p>
-      </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">CSF</div>
-        <h3>Certified Cloud Security Fundamentals</h3>
-        <p>Cyberwarfare Labs · Nov 2026</p>
-      </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">ISC2 CC</div>
-        <h3>Certified in Cybersecurity</h3>
-        <p>ISC2</p>
-      </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">NSE 4</div>
-        <h3>Network Security Professional</h3>
-        <p>Fortinet · Dec 2026</p>
-      </div>
-      <div class="stack-card cert-card">
-        <div class="cert-badge">NSE 1–3</div>
-        <h3>Network Security Associate</h3>
-        <p>Fortinet · Nov–Dec 2026</p>
+      <div class="lab-col">
+        <p class="lab-label">CTF</p>
+        <ul class="lab-list">
+          <li>DEADFACE 2026 — Operation Kingmaker (Cyber Hacktics)</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="research" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">03.</span> Vulnerability Research</h2>
-    <p class="section-lede">Published CVEs · coordinated disclosure through <strong>VulnCheck</strong> (primary) and <strong>Turan Security</strong> · <a href="https://www.cve.org/CVERecord/SearchResults?query=Eldor+Nabijonov" target="_blank" rel="noopener">full record ↗</a></p>
-    <p class="scroll-hint">← scroll · hover a card →</p>
-
-    <div class="stack reveal">
-
-      <a class="stack-card cve-card sev-critical" href="https://www.cve.org/CVERecord?id=CVE-2026-105835" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-105835</span>
-          <span class="cve-sev">9.1 Critical</span>
+  <!-- ─────── CREDENTIALS ─────── -->
+  <section id="credentials" class="sec sec--creds">
+    <header class="sec-head">
+      <p class="sec-eyebrow">Credentials</p>
+      <h2 class="sec-title">Certifications &amp; training</h2>
+    </header>
+    <ul class="cred-list" role="list">
+      <li class="cred">
+        <span class="cred-tag">CRTA</span>
+        <div>
+          <h3>Certified Red Team Analyst</h3>
+          <p>Cyberwarfare Labs</p>
         </div>
-        <h3>Planka</h3>
-        <p>The TOTP verification endpoint lacked rate limiting — an attacker with a user's password could brute-force the 6-digit code within the 10-minute pending token window and bypass MFA entirely.</p>
-        <span class="cve-link">read CVE record →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-high" href="https://github.com/Nel-droid/CVE-2026-71206-PoC" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-71206</span>
-          <span class="cve-sev">8.3 High</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">WEB-RTA</span>
+        <div>
+          <h3>Certified Web Red Team Analyst</h3>
+          <p>Cyberwarfare Labs</p>
         </div>
-        <h3>Shiori</h3>
-        <p>JWT session check verified signature only and never re-fetched account state — deleted or demoted users kept full access up to 30 days via "remember me" tokens.</p>
-        <span class="cve-link">read write-up →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-high" href="https://www.cve.org/CVERecord?id=CVE-2026-106056" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-106056</span>
-          <span class="cve-sev">7.7 High</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">C3SA</span>
+        <div>
+          <h3>Certified Cyber Security Analyst</h3>
+          <p>Cyberwarfare Labs · Nov 2026</p>
         </div>
-        <h3>Rundeck</h3>
-        <p>OS command injection on Windows nodes — CLIUtils.quoteWindowsCMDArg() failed to sanitize free-text job options, allowing cmd.exe metacharacter injection with node executor credentials.</p>
-        <span class="cve-link">read CVE record →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-high" href="https://www.cve.org/CVERecord?id=CVE-2026-105834" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-105834</span>
-          <span class="cve-sev">7.1 High</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">CSF</span>
+        <div>
+          <h3>Certified Cloud Security Fundamentals</h3>
+          <p>Cyberwarfare Labs · Nov 2026</p>
         </div>
-        <h3>Rundeck</h3>
-        <p>Path traversal via resources.source.N.config.file — users with project configure ACL permissions could read arbitrary server files, exposing database passwords and LDAP credentials.</p>
-        <span class="cve-link">read CVE record →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-med" href="https://www.cve.org/CVERecord?id=CVE-2026-73529" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-73529</span>
-          <span class="cve-sev">6.9 Medium</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">ISC2 CC</span>
+        <div>
+          <h3>Certified in Cybersecurity</h3>
+          <p>ISC2</p>
         </div>
-        <h3>Plainpad</h3>
-        <p>Missing rate limiting on POST /v1/sessions allowed unbounded login brute-force attempts.</p>
-        <span class="cve-link">read CVE record →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-med" href="https://github.com/Nel-droid/CVE-2026-72585-PoC" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-72585</span>
-          <span class="cve-sev">6.5 Medium</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">NSE 4</span>
+        <div>
+          <h3>Network Security Professional</h3>
+          <p>Fortinet · Dec 2026</p>
         </div>
-        <h3>Grafana</h3>
-        <p>Incomplete fix for CVE-2026-21724 — Editor role could delete protected contact points without the required protected-write permission, silencing critical alert notifications.</p>
-        <span class="cve-link">read write-up →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-med" href="https://github.com/Nel-droid/CVE-2026-71205-PoC" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-71205</span>
-          <span class="cve-sev">6.5 Medium</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">NSE 1–3</span>
+        <div>
+          <h3>Network Security Associate</h3>
+          <p>Fortinet · Nov–Dec 2026</p>
         </div>
-        <h3>changedetection.io</h3>
-        <p>No rate limiting on the login route — unlimited password-guessing attempts, no lockout, no per-IP throttling.</p>
-        <span class="cve-link">read write-up →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-med" href="https://github.com/Nel-droid/CVE-2026-71204-PoC" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-71204</span>
-          <span class="cve-sev">6.2 Medium</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">RED-0</span>
+        <div>
+          <h3>Fundamentals of Penetration Testing</h3>
+          <p>Haad Security Training Center · Mar 2026</p>
         </div>
-        <h3>changedetection.io</h3>
-        <p>An omitted checkbox in the settings save handler silently disabled API key enforcement entirely.</p>
-        <span class="cve-link">read write-up →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-med" href="https://www.cve.org/CVERecord?id=CVE-2026-73525" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-73525</span>
-          <span class="cve-sev">6.1 Medium</span>
+      </li>
+      <li class="cred">
+        <span class="cred-tag">HPTC</span>
+        <div>
+          <h3>Penetration Testing Course · RED-1</h3>
+          <p>Haad Security Training Center</p>
         </div>
-        <h3>Hi.Events</h3>
-        <p>Unauthenticated formula injection in organizer spreadsheet exports — attacker-controlled fields execute as formulas when a staff member opens the CSV (&lt; 1.11.1-beta).</p>
-        <span class="cve-link">read CVE record →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-low" href="https://github.com/Nel-droid/CVE-2026-71203-PoC" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-71203</span>
-          <span class="cve-sev">5.3 Medium</span>
-        </div>
-        <h3>changedetection.io</h3>
-        <p>The /api/v1/full-spec endpoint disclosed the full OpenAPI schema with zero authentication.</p>
-        <span class="cve-link">read write-up →</span>
-      </a>
-
-      <a class="stack-card cve-card sev-low" href="https://www.cve.org/CVERecord?id=CVE-2026-73528" target="_blank" rel="noopener">
-        <div class="cve-head">
-          <span class="cve-id">CVE-2026-73528</span>
-          <span class="cve-sev">4.3 Medium</span>
-        </div>
-        <h3>BookLore</h3>
-        <p>Six bookId-keyed endpoints omit the @CheckBookAccess annotation — any authenticated user can read books that were never shared with them (≤ 2.4.0).</p>
-        <span class="cve-link">read CVE record →</span>
-      </a>
-
-    </div>
+      </li>
+    </ul>
   </section>
 
-  <section id="experience" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">04.</span> Experience &amp; Education</h2>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <span class="timeline-date">2023 →</span>
-          <h3>Webster University Tashkent</h3>
-          <p class="timeline-org">In progress, entering Junior year Fall 2026</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <span class="timeline-date">10 months</span>
-          <h3>Penetration Testing Training Program</h3>
-          <p class="timeline-org">Haad Security Training Center — RED-0 &amp; RED-1 completed</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <span class="timeline-date">Ongoing</span>
-          <h3>Hack The Box — Master Rank</h3>
-          <p class="timeline-org">Handle <code>E1dorb3k</code> · Pro Labs: Puppet, Mythical · 5 Fortresses completed: Jet, Akerva, AWS, Faraday, Context</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <span class="timeline-date">2 yrs, concluded 2026</span>
-          <h3>English Teacher</h3>
-          <p class="timeline-org">HardWork Learning Center — exam-preparation classes, mentoring, presentation skills</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">05.</span> Skills</h2>
-    <p class="scroll-hint">← scroll · hover a card →</p>
-    <div class="stack reveal">
-      <div class="stack-card skill-card">
-        <h3>Penetration Testing</h3>
-        <div class="pill-row">
-          <span class="pill">Web Application Testing</span>
-          <span class="pill">Network Penetration Testing</span>
-          <span class="pill">Vulnerability Assessment</span>
-          <span class="pill">OSINT</span>
-        </div>
-      </div>
-      <div class="stack-card skill-card">
-        <h3>Security Concepts</h3>
-        <div class="pill-row">
-          <span class="pill">Access Control Testing</span>
-          <span class="pill">Authentication &amp; Session Security</span>
-          <span class="pill">API Security</span>
-        </div>
-      </div>
-      <div class="stack-card skill-card">
-        <h3>Tools</h3>
-        <div class="pill-row">
-          <span class="pill pill-accent">Burp Suite</span>
-          <span class="pill pill-accent">Nmap</span>
-          <span class="pill pill-accent">Metasploit</span>
-          <span class="pill pill-accent">Kali Linux</span>
-        </div>
-      </div>
-      <div class="stack-card skill-card">
-        <h3>Languages</h3>
-        <div class="pill-row">
-          <span class="pill">Uzbek — Native</span>
-          <span class="pill">Tajik — Native</span>
-          <span class="pill">English — Advanced</span>
-          <span class="pill">Russian — Pre-Intermediate</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="project" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">06.</span> Project</h2>
-    <div class="project-card reveal">
-      <h3>CDI Practice</h3>
-      <p>A computer-delivered IELTS exam practice platform with authentic Cambridge Reading, Listening, and Writing sections under timed conditions.</p>
-      <div class="project-links">
-        <a href="https://cdi-practice.uz" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">cdi-practice.uz ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section reveal-section">
-    <h2 class="section-title"><span class="section-num">07.</span> Contact</h2>
-    <p class="contact-lede">Open to opportunities in offensive security and web development. Reach out.</p>
-    <div class="contact-grid reveal">
-      <a href="mailto:eldornabijonov.2005@gmail.com" class="contact-item">
-        <span class="contact-label">Email</span>
-        <span class="contact-value">eldornabijonov.2005@gmail.com</span>
-      </a>
-      <a href="tel:+998939466406" class="contact-item">
-        <span class="contact-label">Phone</span>
-        <span class="contact-value">+998 93 946 64 06</span>
-      </a>
-      <a href="https://www.linkedin.com/in/eldor-nabijonov-6714852b7/" target="_blank" rel="noopener" class="contact-item">
-        <span class="contact-label">LinkedIn</span>
-        <span class="contact-value">eldor-nabijonov</span>
-      </a>
-      <a href="https://github.com/Nel-droid" target="_blank" rel="noopener" class="contact-item">
-        <span class="contact-label">GitHub</span>
-        <span class="contact-value">Nel-droid</span>
-      </a>
-      <a href="https://www.instagram.com/ne_th_y_ch" target="_blank" rel="noopener" class="contact-item">
-        <span class="contact-label">Instagram</span>
-        <span class="contact-value">@ne_th_y_ch</span>
-      </a>
+  <!-- ─────── PROJECT + CONTACT ─────── -->
+  <section id="contact" class="sec sec--contact">
+    <div class="contact-grid">
+      <article class="contact-project">
+        <p class="sec-eyebrow">Shipped</p>
+        <h2 class="sec-title">cdi-practice.uz</h2>
+        <p>A computer-delivered IELTS practice platform — authentic Cambridge Reading, Listening, and Writing under timed conditions. I built it front to back: React on Vercel, Supabase with row-level security, JWT auth for per-user isolation.</p>
+        <p><a class="contact-link" href="https://cdi-practice.uz" target="_blank" rel="noopener">Visit cdi-practice.uz <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <article class="contact-reach">
+        <p class="sec-eyebrow">Reach</p>
+        <h2 class="sec-title">Let's talk.</h2>
+        <p>Vulnerability research, authorized pentests, product security review. Based in Tashkent — I work remotely with teams across time zones.</p>
+        <ul class="contact-links" role="list">
+          <li><a href="mailto:eldornabijonov.2005@gmail.com">eldornabijonov.2005@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/eldor-nabijonov-6714852b7/" target="_blank" rel="noopener">LinkedIn →</a></li>
+          <li><a href="https://github.com/Nel-droid" target="_blank" rel="noopener">GitHub →</a></li>
+          <li><a href="https://t.me/ne_th_y_ch" target="_blank" rel="noopener">Telegram →</a></li>
+        </ul>
+      </article>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <p>Designed &amp; built by Eldor Nabijonov · <span id="footer-time">Tashkent</span></p>
+<footer class="site-footer">
+  <p>Eldor Nabijonov · Tashkent · 2026</p>
+  <p class="foot-note">Built by hand. Fonts: Fraunces, IBM Plex Sans, JetBrains Mono.</p>
 </footer>
 
-<script src="assets/script.js?v=5"></script>
+<script src="assets/script.js?v=7"></script>
 </body>
 </html>
