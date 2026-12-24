@@ -49,7 +49,7 @@
       </p>
       <div class="hero-actions">
         <a href="#research" class="btn btn-primary">Read the record <span aria-hidden="true">↓</span></a>
-        <a href="https://github.com/Nel-droid" target="_blank" rel="noopener" class="btn btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/cipheryx" target="_blank" rel="noopener" class="btn btn-ghost">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <aside class="hero-aside">
@@ -127,7 +127,28 @@
           <h3 class="cve-title"><em class="cve-vendor">Shiori</em> Stale JWT privilege</h3>
           <p class="cve-desc">The session check verified JWT signature only and never re-fetched account state. Deleted or demoted users kept full access for up to 30 days via persistent "remember me" tokens.</p>
           <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</p>
-          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71206-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+          <p class="cve-links"><a href="https://github.com/cipheryx/CVE-2026-71206-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">8.3</span>
+          <span class="score-label">High</span>
+        </div>
+      </li>
+
+      <li class="cve cve--high">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
+            <span class="cve-id">CVE-2026-159155</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Dec 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-285</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Netmaker</em> Authorization bypass via NET_ID header</h3>
+          <p class="cve-desc">A network query parameter was copied into the <code>NET_ID</code> header. An attacker with a role on any single network could append their own network to host routes (e.g. <code>PUT /api/hosts/{hostid}</code>) to read, reconfigure, or delete hosts from foreign networks.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-159155" target="_blank" rel="noopener">Advisory →</a></p>
         </div>
         <div class="cve-score">
           <span class="score-num">8.3</span>
@@ -211,7 +232,7 @@
           <h3 class="cve-title"><em class="cve-vendor">Grafana</em> Authorization bypass</h3>
           <p class="cve-desc">Incomplete fix for CVE-2026-21724. Editor role could delete protected contact points without the required <code>alert.notifications.receivers.protected:write</code> permission, silencing critical alert notifications.</p>
           <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N</p>
-          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-72585-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+          <p class="cve-links"><a href="https://github.com/cipheryx/CVE-2026-72585-PoC" target="_blank" rel="noopener">Write-up →</a></p>
         </div>
         <div class="cve-score">
           <span class="score-num">6.5</span>
@@ -232,7 +253,7 @@
           <h3 class="cve-title"><em class="cve-vendor">changedetection.io</em> Login throttling absent</h3>
           <p class="cve-desc">The <code>/login</code> endpoint had no per-IP or per-session throttling, failed-attempt counter, or lockout when verifying passwords against the PBKDF2-HMAC-SHA256 hash.</p>
           <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L</p>
-          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71205-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+          <p class="cve-links"><a href="https://github.com/cipheryx/CVE-2026-71205-PoC" target="_blank" rel="noopener">Write-up →</a></p>
         </div>
         <div class="cve-score">
           <span class="score-num">6.5</span>
@@ -253,7 +274,7 @@
           <h3 class="cve-title"><em class="cve-vendor">changedetection.io</em> API auth silently disabled</h3>
           <p class="cve-desc">The <code>/settings</code> save handler blind-merged <code>form.data['application']</code> via <code>.update()</code>. An omitted checkbox silently unset the API key enforcement flag entirely.</p>
           <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</p>
-          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71204-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+          <p class="cve-links"><a href="https://github.com/cipheryx/CVE-2026-71204-PoC" target="_blank" rel="noopener">Write-up →</a></p>
         </div>
         <div class="cve-score">
           <span class="score-num">6.2</span>
@@ -286,6 +307,27 @@
         <div class="cve-bar" aria-hidden="true"></div>
         <div class="cve-body">
           <div class="cve-meta">
+            <span class="cve-id">CVE-2026-142257</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-date">Dec 2026</span>
+            <span class="cve-sep" aria-hidden="true">·</span>
+            <span class="cve-cwe">CWE-79</span>
+          </div>
+          <h3 class="cve-title"><em class="cve-vendor">Monica</em> Stored XSS via Uploadcare <code>cdn_url</code></h3>
+          <p class="cve-desc">Authenticated vault editors could inject scripts by storing <code>javascript:</code> URLs within a contact document&#x27;s <code>cdn_url</code> variable. The script executed in the Monica origin using the session of any vault member (including view-only roles) who clicked the Download link rendered by <code>Documents.vue</code>.</p>
+          <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N</p>
+          <p class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2026-142257" target="_blank" rel="noopener">Advisory →</a></p>
+        </div>
+        <div class="cve-score">
+          <span class="score-num">5.4</span>
+          <span class="score-label">Medium</span>
+        </div>
+      </li>
+
+      <li class="cve cve--med">
+        <div class="cve-bar" aria-hidden="true"></div>
+        <div class="cve-body">
+          <div class="cve-meta">
             <span class="cve-id">CVE-2026-71203</span>
             <span class="cve-sep" aria-hidden="true">·</span>
             <span class="cve-date">Aug 2026</span>
@@ -295,7 +337,7 @@
           <h3 class="cve-title"><em class="cve-vendor">changedetection.io</em> Unauthenticated schema disclosure</h3>
           <p class="cve-desc">The <code>/api/v1/full-spec</code> endpoint was missing the <code>@auth.check</code> token header decorator, exposing the full OpenAPI schema to any visitor even with access control enabled.</p>
           <p class="cve-cvss"><span>CVSS 3.1</span> AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
-          <p class="cve-links"><a href="https://github.com/Nel-droid/CVE-2026-71203-PoC" target="_blank" rel="noopener">Write-up →</a></p>
+          <p class="cve-links"><a href="https://github.com/cipheryx/CVE-2026-71203-PoC" target="_blank" rel="noopener">Write-up →</a></p>
         </div>
         <div class="cve-score">
           <span class="score-num">5.3</span>
@@ -520,7 +562,7 @@
         <ul class="contact-links" role="list">
           <li><a href="mailto:eldornabijonov.2005@gmail.com">eldornabijonov.2005@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/eldor-nabijonov-6714852b7/" target="_blank" rel="noopener">LinkedIn →</a></li>
-          <li><a href="https://github.com/Nel-droid" target="_blank" rel="noopener">GitHub →</a></li>
+          <li><a href="https://github.com/cipheryx" target="_blank" rel="noopener">GitHub →</a></li>
           <li><a href="https://t.me/ne_th_y_ch" target="_blank" rel="noopener">Telegram →</a></li>
         </ul>
       </article>
