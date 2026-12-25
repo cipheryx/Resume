@@ -37,7 +37,7 @@ async function setupStage() {
   // Reserve the scroll track before loading so the page never jumps afterwards.
   stage.classList.add("is-scroll");
   try {
-    const { startStage } = await import("./stage.js");
+    const { startStage } = await import("./stage.js?v=15");
     await startStage(stage);
   } catch (error) {
     console.warn("3D scene unavailable, showing the still image instead.", error);

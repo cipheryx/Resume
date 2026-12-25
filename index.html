@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..800&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 <script type="importmap">
 { "imports": { "three": "./assets/vendor/three/three.module.min.js" } }
 </script>
-<script type="module" src="assets/js/site.js?v=14"></script>
+<script type="module" src="assets/js/site.js?v=15"></script>
 </head>
 <body>
 <a class="skip" href="#research">Skip to the research</a>
@@ -155,19 +155,6 @@
           <p>Missing rate limiting on <code>POST /v1/sessions</code> allowed unbounded login attempts against any account. Dead code in <code>AppHttpKernel.php</code> wasn't instantiated under the Laravel 11+ bootstrapper.</p>
           <p class="record-vector">CWE-307 · CVSS 4.0 <span>AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-73529" target="_blank" rel="noopener">Read the advisory for CVE-2026-73529</a>
-        </div>
-      </details></li>
-      <li><details class="record" data-id="CVE-2026-72585" data-entry="Editor role" data-result="deletes protected contact points" data-score="6.5" data-severity="medium">
-        <summary>
-          <span class="record-score"><b>6.5</b> Medium</span>
-          <h3><span class="record-product">Grafana</span> <span class="record-flaw">Authorization bypass</span></h3>
-          <span class="record-meta">CVE-2026-72585 <br>Aug 2026</span>
-          <span class="record-bar" style="--score:6.5" aria-hidden="true"></span>
-        </summary>
-        <div class="record-body">
-          <p>Incomplete fix for CVE-2026-21724. Editor role could delete protected contact points without the required <code>alert.notifications.receivers.protected:write</code> permission, silencing critical alert notifications.</p>
-          <p class="record-vector">CWE-284 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N</span></p>
-          <a class="link" href="https://github.com/cipheryx/CVE-2026-72585-PoC" target="_blank" rel="noopener">Read the write-up for CVE-2026-72585</a>
         </div>
       </details></li>
       <li><details class="record" data-id="CVE-2026-71205" data-entry="POST /login" data-result="unlimited password attempts" data-score="6.5" data-severity="medium">

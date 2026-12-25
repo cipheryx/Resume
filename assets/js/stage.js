@@ -9,6 +9,7 @@ const DAMPING = 6;
 const MAX_PIXEL_RATIO = 1.5;
 const MIN_PIXEL_RATIO = 0.75;
 const SLOW_FRAME_MS = 24;
+const TOO_SLOW_MS = 70; // a single frame slower than this can never feel smooth
 const SCRAMBLE_MS = 380;
 const GLYPHS = "01<>/\\#$%&*+=?";
 
@@ -110,6 +111,19 @@ function createLockOn(root, view, camera) {
     element.style.width = `${Math.max(...xs) - left + pad}px`;
     element.style.height = `${Math.max(...ys) - top + pad}px`;
   };
+}
+
+/** Time a few real frames; reading a pixel back forces the graphics card to finish each one. */
+function measureFrame(renderer, draw) {
+  const gl = renderer.getContext();
+  const pixel = new Uint8Array(4);
+  const times = Array.from({ length: 4 }, () => {
+    const started = performance.now();
+    draw();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    return performance.now() - started;
+  });
+  return Math.min(...times.slice(1)); // the first frame also compiles the shaders
 }
 
 export async function startStage(root) {
@@ -219,6 +233,13 @@ export async function startStage(root) {
     render(state.current, performance.now() / 1000);
   }
 
+  resize();
+  const frameTime = measureFrame(renderer, () => render(state.current, 0));
+  if (frameTime > TOO_SLOW_MS) {
+    renderer.dispose();
+    throw new Error(`Graphics too slow for the 3D scene (${Math.round(frameTime)} ms per frame).`);
+  }
+
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry]) => {
     state.visible = entry.isIntersecting;
@@ -232,7 +253,6 @@ export async function startStage(root) {
     state.pointerY = (event.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
-  resize();
   state.current = state.target;
   root.classList.add("is-live");
   wake();
