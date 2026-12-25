@@ -18,7 +18,7 @@
 
 ## 🧭 Summary
 
-Cybersecurity student specializing in offensive security and vulnerability research, with **13 published CVEs** across OSS products (Grafana, Rundeck, Shiori, Netmaker, Monica, Planka, BookLore, Hi.Events, Plainpad, changedetection.io) and active coordinated disclosures via CNA **Turan Security**. Ranked **#3,568 of 63,552** researchers on dbu.gs. Studying at Webster University Tashkent since 2023, entering Junior year Fall 2026. Certified Red Team Analyst (CRTA) and Certified Web Red Team Analyst (WEB-RTA), with hands-on experience in web application testing, network penetration testing, and OSINT methodology.
+Cybersecurity student specializing in offensive security and vulnerability research, with **published CVEs** across OSS products (Grafana, Rundeck, Shiori, Netmaker, Monica, Planka, BookLore, Hi.Events, Plainpad, changedetection.io) and active coordinated disclosures via CNA **Turan Security**. Ranked **#3,568 of 63,552** researchers on dbu.gs. Studying at Webster University Tashkent since 2023, entering Junior year Fall 2026. Certified Red Team Analyst (CRTA) and Certified Web Red Team Analyst (WEB-RTA), with hands-on experience in web application testing, network penetration testing, and OSINT methodology.
 
 <br>
 
@@ -42,7 +42,7 @@ Cybersecurity student specializing in offensive security and vulnerability resea
 
 ## 🛡️ Vulnerability Research
 
-**13 published CVEs** · Coordinated disclosure via CNA **Turan Security** · [full CVE record](https://www.cve.org/CVERecord/SearchResults?query=Eldor+Nabijonov) · [dbu.gs profile](https://dbu.gs/researchers/Eldor%20Nabijonov)
+**Published CVEs** · Coordinated disclosure via CNA **Turan Security** · [full CVE record](https://www.cve.org/CVERecord/SearchResults?query=Eldor+Nabijonov) · [dbu.gs profile](https://dbu.gs/researchers/Eldor%20Nabijonov)
 
 | CVE | Product | Summary | CVSS |
 |---|---|---|:---:|
