@@ -44,7 +44,7 @@ Cybersecurity student specializing in offensive security and vulnerability resea
 
 **Published CVEs** · Coordinated disclosure via CNA **Turan Security** · [full CVE record](https://www.cve.org/CVERecord/SearchResults?query=Eldor+Nabijonov) · [dbu.gs profile](https://dbu.gs/researchers/Eldor%20Nabijonov)
 
-| CVE | Product | Summary | CVSS |
+| CVE | Product | Summary | CVSS 3.1 |
 |---|---|---|:---:|
 | [`CVE-2026-159155`](https://www.cve.org/CVERecord?id=CVE-2026-159155) | **Netmaker** | Authorization bypass — a network query param copied into the `NET ID` header lets any role on one network modify hosts on others via `/api/hosts/{hostid}` | ![8.3](https://img.shields.io/badge/8.3-High-orange?style=flat-square) |
 | [`CVE-2026-71206`](https://github.com/cipheryx/CVE-2026-71206-PoC) | **Shiori** | `CheckToken()` verified JWT signature only and never re-fetched account state — deleted/demoted users kept full access up to 30 days via "remember me" tokens | ![8.3](https://img.shields.io/badge/8.3-High-orange?style=flat-square) |

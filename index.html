@@ -88,7 +88,7 @@
         </summary>
         <div class="record-body">
           <p>The TOTP verification endpoint lacked rate limiting. An attacker holding a user's password could brute-force the 6-digit code within the 10-minute pending token window and bypass MFA entirely.</p>
-          <p class="record-vector">CWE-307 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</span></p>
+          <p class="record-vector">CWE-307 · CVSS 4.0 <span>AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-105835" target="_blank" rel="noopener">Read the advisory for CVE-2026-105835</a>
         </div>
       </details></li>
@@ -101,7 +101,7 @@
         </summary>
         <div class="record-body">
           <p>The session check verified JWT signature only and never re-fetched account state. Deleted or demoted users kept full access for up to 30 days via persistent "remember me" tokens.</p>
-          <p class="record-vector">CWE-613 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</span></p>
+          <p class="record-vector">CWE-613 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L</span></p>
           <a class="link" href="https://github.com/cipheryx/CVE-2026-71206-PoC" target="_blank" rel="noopener">Read the write-up for CVE-2026-71206</a>
         </div>
       </details></li>
@@ -114,7 +114,7 @@
         </summary>
         <div class="record-body">
           <p>A network query parameter was copied into the <code>NET_ID</code> header. An attacker with a role on any single network could append their own network to host routes (e.g. <code>PUT /api/hosts/{hostid}</code>) to read, reconfigure, or delete hosts from foreign networks.</p>
-          <p class="record-vector">CWE-285 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</span></p>
+          <p class="record-vector">CWE-285 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:H</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-159155" target="_blank" rel="noopener">Read the advisory for CVE-2026-159155</a>
         </div>
       </details></li>
@@ -127,7 +127,7 @@
         </summary>
         <div class="record-body">
           <p><code>CLIUtils.quoteWindowsCMDArg()</code> failed to sanitize free-text job options on Windows nodes, allowing <code>cmd.exe</code> metacharacter injection with the node executor's credentials.</p>
-          <p class="record-vector">CWE-78 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</span></p>
+          <p class="record-vector">CWE-78 · CVSS 4.0 <span>AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-106056" target="_blank" rel="noopener">Read the advisory for CVE-2026-106056</a>
         </div>
       </details></li>
@@ -140,7 +140,7 @@
         </summary>
         <div class="record-body">
           <p>Project configure users could pass an attacker-controlled path to <code>resources.source.N.config.file</code> and read arbitrary server files, exposing database passwords and LDAP credentials.</p>
-          <p class="record-vector">CWE-22 · CVSS 3.1 <span>AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N</span></p>
+          <p class="record-vector">CWE-22 · CVSS 4.0 <span>AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-105834" target="_blank" rel="noopener">Read the advisory for CVE-2026-105834</a>
         </div>
       </details></li>
@@ -153,7 +153,7 @@
         </summary>
         <div class="record-body">
           <p>Missing rate limiting on <code>POST /v1/sessions</code> allowed unbounded login attempts against any account. Dead code in <code>AppHttpKernel.php</code> wasn't instantiated under the Laravel 11+ bootstrapper.</p>
-          <p class="record-vector">CWE-307 · CVSS 3.1 <span>AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L</span></p>
+          <p class="record-vector">CWE-307 · CVSS 4.0 <span>AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-73529" target="_blank" rel="noopener">Read the advisory for CVE-2026-73529</a>
         </div>
       </details></li>
@@ -179,7 +179,7 @@
         </summary>
         <div class="record-body">
           <p>The <code>/login</code> endpoint had no per-IP or per-session throttling, failed-attempt counter, or lockout when verifying passwords against the PBKDF2-HMAC-SHA256 hash.</p>
-          <p class="record-vector">CWE-307 · CVSS 3.1 <span>AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L</span></p>
+          <p class="record-vector">CWE-307 · CVSS 3.1 <span>AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</span></p>
           <a class="link" href="https://github.com/cipheryx/CVE-2026-71205-PoC" target="_blank" rel="noopener">Read the write-up for CVE-2026-71205</a>
         </div>
       </details></li>
@@ -192,7 +192,7 @@
         </summary>
         <div class="record-body">
           <p>The <code>/settings</code> save handler blind-merged <code>form.data['application']</code> via <code>.update()</code>. An omitted checkbox silently unset the API key enforcement flag entirely.</p>
-          <p class="record-vector">CWE-284 · CVSS 3.1 <span>AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</span></p>
+          <p class="record-vector">CWE-284 · CVSS 3.1 <span>AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:L</span></p>
           <a class="link" href="https://github.com/cipheryx/CVE-2026-71204-PoC" target="_blank" rel="noopener">Read the write-up for CVE-2026-71204</a>
         </div>
       </details></li>
@@ -205,7 +205,7 @@
         </summary>
         <div class="record-body">
           <p>Unauthenticated attackers could inject spreadsheet formulas via organizer-facing fields. When staff later opened the CSV export, the formulas executed with their privileges (&lt; 1.11.1-beta).</p>
-          <p class="record-vector">CWE-1236 · CVSS 3.1 <span>AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L</span></p>
+          <p class="record-vector">CWE-1236 · CVSS 3.1 <span>AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</span></p>
           <a class="link" href="https://www.cve.org/CVERecord?id=CVE-2026-73525" target="_blank" rel="noopener">Read the advisory for CVE-2026-73525</a>
         </div>
       </details></li>
