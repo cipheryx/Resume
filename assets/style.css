@@ -253,3 +253,175 @@ h2 { font-size: clamp(1.9rem, 4.4vw, 4rem); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ─── Boot-sequence splash (first visit per tab) ─── */
+.splash-locked, .splash-locked body { overflow: hidden; }
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--night);
+  color: var(--ink);
+  overflow: hidden;
+  animation: splash-in 0.3s var(--ease) both;
+}
+.splash.is-out { animation: splash-out 0.55s var(--ease) forwards; }
+@keyframes splash-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-out { to { opacity: 0; filter: brightness(1.4); } }
+
+/* Grid: deliberate, visible, with a radial vignette that pulls focus to center */
+.splash-grid {
+  position: absolute; inset: -2px;
+  background:
+    linear-gradient(rgb(29 51 61 / 0.9) 1px, transparent 1px) 0 0 / 100% 56px,
+    linear-gradient(90deg, rgb(29 51 61 / 0.9) 1px, transparent 1px) 0 0 / 56px 100%,
+    radial-gradient(ellipse 80% 60% at 50% 55%, rgb(159 239 0 / 0.09), transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 90%);
+  animation: splash-drift 4.6s linear;
+}
+@keyframes splash-drift { to { background-position: 0 -112px, -112px 0, 0 0; } }
+
+/* Vignette corners so the chrome doesn't fight the center */
+.splash::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, var(--night) 100%);
+  z-index: 1;
+}
+
+/* Scanline sweep — deliberate, slower, slightly brighter */
+.splash-scan {
+  position: absolute; left: 0; right: 0; height: 2.25rem;
+  background: linear-gradient(180deg, transparent, rgb(159 239 0 / 0.18) 50%, transparent);
+  pointer-events: none; z-index: 2;
+  animation: splash-scan 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes splash-scan { from { top: -3rem; } to { top: 100%; } }
+
+.splash-stage {
+  position: relative; z-index: 3;
+  display: grid; place-content: center; gap: 0.6rem;
+  height: 100%;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+/* Boot log */
+.splash-boot {
+  display: grid; gap: 0.3rem;
+  margin: 0 auto 0.8rem;
+  width: min(44rem, 92vw);
+  font: 500 clamp(0.78rem, 1vw, 0.95rem)/1.55 var(--display);
+  font-stretch: 87%;
+  color: var(--soft);
+  text-align: left;
+  min-height: 9em; /* reserve space so the name doesn't jump up as lines append */
+}
+.splash-boot li {
+  display: block;
+  white-space: nowrap; overflow: hidden; text-overflow: clip;
+  animation: splash-line-in 0.25s var(--ease) both;
+}
+@keyframes splash-line-in { from { opacity: 0; transform: translateY(0.25rem); } to { opacity: 1; transform: none; } }
+.splash-boot-body { color: var(--soft); }
+.splash-boot-body::first-letter { color: var(--owned); } /* the leading > */
+.splash-boot-tail { color: var(--soft); font-weight: 500; margin-left: 0.4em; }
+.splash-boot-tail.is-ok { color: var(--owned); font-weight: 600; }
+.splash-pill {
+  display: inline-block;
+  margin: 0 0.2em; padding: 0 0.4em;
+  background: var(--owned); color: var(--night);
+  font-weight: 700; letter-spacing: -0.01em;
+  animation: splash-pill-in 0.25s var(--ease) both;
+}
+@keyframes splash-pill-in { from { background: var(--critical); color: var(--ink); } to { background: var(--owned); color: var(--night); } }
+
+/* The blinking cursor appended at the end of the boot log */
+.splash-cursor {
+  display: inline-block; width: 0.55em; height: 1.05em;
+  margin-left: 0.3em; vertical-align: -0.15em;
+  background: var(--owned);
+  animation: splash-caret 0.95s steps(1) infinite;
+}
+@keyframes splash-caret { 50% { opacity: 0; } }
+
+/* Name — per-letter scramble/decode (no blur). */
+.splash-name {
+  display: flex; flex-wrap: nowrap; justify-content: center; align-items: baseline;
+  gap: 0;
+  margin: 0.1rem 0 0.2rem;
+  font: 800 clamp(1.9rem, 7.4vw, 7.8rem)/0.95 var(--display);
+  font-stretch: 75%;
+  letter-spacing: -0.065em;
+  color: var(--ink);
+  max-width: 100%;
+  min-height: 1em;
+  text-shadow: 0 0 1.2em rgb(159 239 0 / 0.08);
+}
+.splash-name-gap { display: inline-block; width: 0.45em; }
+.splash-name-ch { display: inline-block; min-width: 0.55em; }
+.splash-name-ch.is-scramble { color: var(--owned); text-shadow: 0 0 0.6em rgb(159 239 0 / 0.65); }
+.splash-name-ch.is-locked {
+  color: var(--ink);
+  text-shadow: 0 0 0 transparent;
+  animation: splash-lock 0.28s var(--ease);
+}
+@keyframes splash-lock {
+  0%   { text-shadow: 0 0 0.9em rgb(159 239 0 / 0.95); transform: translateY(-2%); }
+  100% { text-shadow: 0 0 0 transparent; transform: none; }
+}
+
+/* Tagline — types in with its own caret */
+.splash-sub {
+  margin-top: 0.3rem;
+  min-height: 1.4em;
+  font: 600 clamp(0.95rem, 1.5vw, 1.25rem) var(--display);
+  font-stretch: 87%;
+  letter-spacing: -0.02em;
+  color: var(--owned);
+}
+.splash-sub::before {
+  content: ""; display: inline-block; width: 0.55em; height: 0.08em;
+  margin-right: 0.55em; vertical-align: middle; background: var(--owned);
+}
+.splash-sub-caret {
+  display: inline-block; width: 0.5em; height: 0.95em;
+  margin-left: 0.15em; vertical-align: -0.1em;
+  background: var(--owned); opacity: 0;
+}
+.splash-sub-caret.is-on { opacity: 1; animation: splash-caret 0.9s steps(1) infinite; }
+
+/* Skip button with keyboard hint */
+.splash-skip {
+  position: absolute; z-index: 4;
+  right: 1.1rem; top: 1.1rem;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgb(10 19 24 / 0.6); color: var(--soft);
+  font: 600 0.78rem var(--display); font-stretch: 87%;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--line);
+  opacity: 0;
+  animation: splash-skip-in 0.4s var(--ease) 0.4s forwards;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+@keyframes splash-skip-in { from { opacity: 0; transform: translateY(-0.3rem); } to { opacity: 1; transform: none; } }
+.splash-skip:hover, .splash-skip:focus-visible { color: var(--owned); border-color: var(--owned); background: rgb(10 19 24 / 0.9); }
+.splash-skip kbd {
+  display: inline-block; padding: 0.05rem 0.35rem;
+  background: var(--panel-up); color: var(--soft);
+  font: inherit; font-size: 0.72rem;
+  border: 1px solid var(--line); border-radius: 2px;
+}
+.splash-skip:hover kbd, .splash-skip:focus-visible kbd { color: var(--ink); }
+
+/* Phone */
+@media (max-width: 640px) {
+  .splash-boot { width: 94vw; font-size: 0.72rem; min-height: 10em; }
+  .splash-boot li { text-overflow: ellipsis; }
+  .splash-name { font-size: 11.5vw; letter-spacing: -0.08em; }
+  .splash-sub { font-size: 0.82rem; }
+  .splash-skip { right: 0.7rem; top: 0.7rem; padding: 0.4rem 0.6rem; font-size: 0.72rem; }
+  .splash-skip kbd { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+}
