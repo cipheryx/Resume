@@ -4,9 +4,9 @@
 
 ## <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&pause=1200&color=E0E0E0&center=true&vCenter=true&width=600&height=35&lines=Penetration+Tester;Vulnerability+Researcher;CRTA+%7C+WEB-RTA+Certified" alt="Roles" />
 
-📍 Tashkent, Uzbekistan &nbsp;·&nbsp; 📞 +998 93 946 64 06 &nbsp;·&nbsp; ✉️ [eldornabijonov.2005@gmail.com](mailto:eldornabijonov.2005@gmail.com)
+📍 Tashkent, Uzbekistan &nbsp;·&nbsp; ✉️ [eldornabijonov.2005@gmail.com](mailto:eldornabijonov.2005@gmail.com)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eldor-nabijonov-6714852b7/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eldor-nabijonov/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/cipheryx)
 [![Telegram](https://img.shields.io/badge/Telegram-@ne__th__y__ch-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ne_th_y_ch)
 [![Hack The Box](https://img.shields.io/badge/Hack_The_Box-E1dorb3k-9FEF00?style=for-the-badge&logo=hackthebox&logoColor=black)](https://app.hackthebox.com)
